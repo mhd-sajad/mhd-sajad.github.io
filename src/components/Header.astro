@@ -8,8 +8,9 @@ const { labels } = site;
 <header class="bar">
   <div class="wrap">
     <div class="pill">
-      <a class="brand" href="/#top" aria-label={`${site.name}, ${labels.backToTop}`}>
+      <a class="brand" href="/#top">
         <span class="full">{site.name}</span><span class="short">{site.shortName}</span>
+        <span class="hint">, {labels.backToTop}</span>
       </a>
       <nav>
         {site.nav.map(({ label, href }) => <a href={href}>{label}</a>)}
@@ -101,6 +102,12 @@ const { labels } = site;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+  }
+
+  /* Read out by screen readers, not shown. */
+  .hint {
+    position: absolute;
+    clip-path: inset(50%);
   }
 
   .short {
