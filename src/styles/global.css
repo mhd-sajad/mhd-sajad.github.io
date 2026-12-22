@@ -8,6 +8,8 @@
 }
 
 html {
+  /* Links and keyboard focus must never land under the sticky header. */
+  scroll-padding-top: var(--header-height);
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -71,12 +73,6 @@ a:hover {
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
-}
-
-main,
-section[id],
-footer {
-  scroll-margin-top: var(--header-height);
 }
 
 .wrap {
