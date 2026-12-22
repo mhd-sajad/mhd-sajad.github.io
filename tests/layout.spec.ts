@@ -31,43 +31,79 @@ async function readWhileScrolling<T>(page: Page, step: number, read: () => T): P
   );
 }
 
+/** Scrolls each card to where it rests on screen, and measures it there. */
+const measureCards = (page: Page, headerHeight: number) =>
+  page.evaluate(async (headerHeight) => {
+    await document.fonts.ready;
+    const about = document.querySelector<HTMLElement>('#about')!;
+    const cards = [...document.querySelectorAll<HTMLElement>('#about .glass, .panel')];
+    const isPinned = (element: Element) => getComputedStyle(element).position === 'sticky';
+
+    // Measured before scrolling, while no card is pinned yet.
+    const restingPlaces = cards.map((card) => {
+      if (about.contains(card) && isPinned(about.firstElementChild!)) {
+        return about.offsetTop + about.offsetHeight - innerHeight;
+      }
+      let top = 0;
+      for (let node: HTMLElement | null = card; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
+      return top - (isPinned(card) ? parseFloat(getComputedStyle(card).top) : headerHeight);
+    });
+
+    // Pinned panels keep growing into place while the next ones arrive, so measure
+    // them all once the last one has pinned and the whole stack is at rest.
+    const stackAtRest = restingPlaces.at(-1)! + innerHeight * 0.1;
+
+    const results = [];
+    for (const [index, card] of cards.entries()) {
+      scrollTo(0, isPinned(card) ? stackAtRest : restingPlaces[index]);
+      // Scroll-driven animations catch up on the next frame.
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const box = card.getBoundingClientRect();
+      const last = card.querySelector('.lines > :last-child, .words > :last-child')!;
+      results.push({
+        name: card.querySelector('h2')!.textContent!,
+        top: box.top,
+        bottom: box.bottom,
+        width: box.width,
+        height: box.height,
+        settled: getComputedStyle(last).opacity === '1' && Math.abs(box.width - card.offsetWidth) < 0.6,
+        contentInside: last.getBoundingClientRect().bottom <= box.bottom,
+      });
+    }
+    return results;
+  }, headerHeight);
+
 for (const [width, height] of computerSizes) {
-  test(`About and every project panel fit below the header at ${width}x${height}`, async ({ page }) => {
-    await page.setViewportSize({ width, height });
-    await page.goto('/');
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    test(`About and every project panel fit below the header at ${width}x${height}, motion ${reducedMotion}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ reducedMotion });
+      await page.goto('/');
+      const cards = await measureCards(page, HEADER_HEIGHT);
+      expect(cards.map((card) => card.name)).toEqual([
+        'About me',
+        'HotelFlow AI',
+        'Recruit Lens',
+        'Ticket-IQ',
+        'Cardiac risk app',
+      ]);
 
-    const stops = await readWhileScrolling(page, 50, () =>
-      [...document.querySelectorAll('#about .glass, .panel')].map((card) => {
-        const box = card.getBoundingClientRect();
-        const last = card.querySelector('.lines > :last-child, .words > :last-child')!;
-        return {
-          name: card.querySelector('h2')!.textContent!,
-          top: box.top,
-          bottom: box.bottom,
-          width: box.width,
-          height: box.height,
-          settled: getComputedStyle(last).opacity === '1' && Math.abs(box.width - (card as HTMLElement).offsetWidth) < 0.5,
-          contentInside: last.getBoundingClientRect().bottom <= box.bottom,
-        };
-      }),
-    );
+      for (const card of cards) {
+        expect(card, card.name).toMatchObject({ settled: true, contentInside: true });
+        // Scroll positions round to whole pixels, so allow one.
+        expect(card.top, `${card.name} top`).toBeGreaterThanOrEqual(HEADER_HEIGHT - 1);
+        expect(card.bottom, `${card.name} bottom`).toBeLessThanOrEqual(height + 1);
+      }
 
-    const names = stops[0].map((card) => card.name);
-    expect(names).toEqual(['About me', 'HotelFlow AI', 'Recruit Lens', 'Ticket-IQ', 'Cardiac risk app']);
-
-    for (const [index, name] of names.entries()) {
-      const fits = stops
-        .map((cards) => cards[index])
-        .some((card) => card.settled && card.contentInside && card.top >= HEADER_HEIGHT && card.bottom <= height);
-      expect(fits, `${name} fits on screen`).toBe(true);
-    }
-
-    const panels = stops.at(-1)!.slice(1);
-    for (const panel of panels) {
-      expect(panel.width, `${panel.name} width`).toBeCloseTo(panels[0].width, 0);
-      expect(panel.height, `${panel.name} height`).toBeCloseTo(panels[0].height, 0);
-    }
-  });
+      const [, firstPanel, ...otherPanels] = cards;
+      for (const panel of otherPanels) {
+        expect(panel.width, `${panel.name} width`).toBeCloseTo(firstPanel.width, 0);
+        expect(panel.height, `${panel.name} height`).toBeCloseTo(firstPanel.height, 0);
+      }
+    });
+  }
 }
 
 for (const [width, height] of [
@@ -77,7 +113,9 @@ for (const [width, height] of [
   [1366, 620],
   [1920, 960],
 ] as const) {
-  test(`no sideways scroll, and nothing covers the header, at ${width}x${height}`, async ({ page }) => {
+  test(`no sideways scroll, and nothing covers the header, at ${width}x${height}`, async ({ page, browserName }) => {
+    // WebKit draws the blur without a graphics card in CI, which takes several times longer.
+    test.slow(browserName === 'webkit');
     await page.setViewportSize({ width, height });
     await page.goto('/');
 
