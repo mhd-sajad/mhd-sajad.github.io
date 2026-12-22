@@ -1,0 +1,54 @@
+---
+import { getOnly } from '../lib/content';
+
+const {
+  data: { contact, cv },
+} = await getOnly('site');
+---
+
+<footer id="contact" class="wrap">
+  <div class="glass">
+    <div>
+      <h2>{contact.heading}</h2>
+      <a class="email" href={`mailto:${contact.email}`}>{contact.email}</a>
+    </div>
+    <div class="links">
+      {contact.links.map(({ label, url }) => <a href={url}>{label}</a>)}
+      <a href={cv.file} download>{cv.label}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-top: 22vh;
+    padding-bottom: 28px;
+  }
+
+  .glass {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 40px;
+    padding: clamp(20px, 2.4cqw, 34px) clamp(20px, 2.8cqw, 40px);
+    font-size: clamp(16px, 1.3cqw, 18px);
+  }
+
+  h2 {
+    margin-bottom: 8px;
+    font-size: clamp(21px, 2.1cqw, 30px);
+    letter-spacing: -0.035em;
+  }
+
+  .email {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+</style>

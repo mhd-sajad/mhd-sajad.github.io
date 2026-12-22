@@ -1,0 +1,127 @@
+---
+import { render } from 'astro:content';
+import { getOnly } from '../lib/content';
+
+const about = await getOnly('about');
+const { Content } = await render(about);
+---
+
+<section id="about" class="pin">
+  <div class="screen">
+    <div class="wrap">
+      <div class="glass">
+        <h2>{about.data.title}</h2>
+        <div class="lines"><Content /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    width: 100%;
+  }
+
+  .glass {
+    margin: 0 auto;
+    padding: clamp(22px, calc(3.2 * var(--u)), 50px);
+  }
+
+  h2 {
+    margin-bottom: clamp(14px, calc(1.6 * var(--u)), 24px);
+    font-size: clamp(calc(30px * var(--k)), calc(3.6 * var(--u)), 54px);
+  }
+
+  .lines {
+    display: grid;
+    gap: clamp(12px, calc(1.3 * var(--u)), 20px);
+    font-size: clamp(calc(18px * var(--k)), calc(1.65 * var(--u)), 25px);
+  }
+
+  .lines :global(a) {
+    font-weight: 600;
+  }
+
+  .lines :global(p:first-child) {
+    font-size: clamp(calc(23px * var(--k)), calc(2.35 * var(--u)), 36px);
+    line-height: 1.22;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 900px) {
+    .pin {
+      --u: min(1cqw, 1.85vh);
+    }
+
+    .glass {
+      max-width: max(320px, calc(84 * var(--u)));
+    }
+  }
+
+  /* Paragraphs rise as they scroll in. On computers the card stays pinned while
+     the paragraphs arrive one after another. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .pin {
+        padding-block: 14vh;
+      }
+
+      .lines :global(p) {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 28%;
+      }
+
+      /* A link reached with the keyboard must be visible straight away. */
+      .lines :global(p:has(:focus-visible)) {
+        animation: none;
+      }
+
+      @media (min-width: 900px) and (min-height: 520px) {
+        .pin {
+          height: 260vh;
+          padding: 0;
+          view-timeline: --about;
+        }
+
+        .screen {
+          position: sticky;
+          top: 0;
+          display: flex;
+          align-items: center;
+          min-height: 100vh;
+          padding-block: 88px 12px;
+        }
+
+        .lines :global(p) {
+          animation-timeline: --about;
+        }
+
+        .lines :global(p:nth-child(1)) {
+          animation-range: entry 45% entry 95%;
+        }
+
+        .lines :global(p:nth-child(2)) {
+          animation-range: contain 4% contain 18%;
+        }
+
+        .lines :global(p:nth-child(3)) {
+          animation-range: contain 26% contain 40%;
+        }
+
+        .lines :global(p:nth-child(n + 4)) {
+          animation-range: contain 48% contain 62%;
+        }
+      }
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(70px);
+    }
+  }
+</style>

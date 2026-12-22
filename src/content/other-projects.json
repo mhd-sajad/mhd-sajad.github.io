@@ -1,0 +1,15 @@
+{
+  "title": "Other projects",
+  "projects": [
+    {
+      "title": "Vision Studio",
+      "url": "https://github.com/mhd-sajad/Vision-Ground-OpenCV",
+      "text": "face, object and text detection tools built with OpenCV"
+    },
+    {
+      "title": "Salary & Attrition",
+      "url": "https://github.com/mhd-sajad/Employee-Salary-Attirition-Prediction",
+      "text": "models that predict employee pay and who may leave"
+    }
+  ]
+}

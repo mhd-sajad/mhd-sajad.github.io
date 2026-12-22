@@ -1,0 +1,40 @@
+---
+import { getOnly } from '../lib/content';
+
+const {
+  data: { title, projects },
+} = await getOnly('otherProjects');
+---
+
+<div class="glass">
+  <h3>{title}</h3>
+  <ul>
+    {
+      projects.map((project) => (
+        <li>
+          <a href={project.url}>{project.title}</a>: {project.text}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .glass {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 5cqw;
+    padding: clamp(24px, 3.6cqw, 48px);
+  }
+
+  h3 {
+    flex: 1 1 240px;
+    font-size: clamp(26px, 2.6cqw, 38px);
+  }
+
+  ul {
+    flex: 2 1 320px;
+    margin: 0;
+    padding-left: 20px;
+  }
+</style>

@@ -1,0 +1,30 @@
+{
+  "title": "My path so far",
+  "stops": [
+    {
+      "date": "2023",
+      "title": "SSLC",
+      "text": "Class 10 at GHSS Mudickal. Full A+."
+    },
+    {
+      "date": "2023 to 2025",
+      "title": "Plus Two",
+      "text": "Class 12 at Rajagiri Higher Secondary School, Kalamassery. Full A+, 95%."
+    },
+    {
+      "date": "2025 to 2026",
+      "title": "Brototype",
+      "text": "A one-year intensive AI/ML course where a mentor had to sign off every module before I could move on."
+    },
+    {
+      "date": "December 2026",
+      "title": "HotelFlow AI",
+      "text": "My capstone project, now live on Azure."
+    },
+    {
+      "date": "May 2026 to now",
+      "title": "IIT Madras",
+      "text": "Studying for the BS in Data Science and Applications (online)."
+    }
+  ]
+}
