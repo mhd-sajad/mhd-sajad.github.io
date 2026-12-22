@@ -25,6 +25,9 @@ body {
 .site {
   --u: 1cqw;
   --k: 1;
+  /* The widest any section gets, side gaps included. It fills screens up to
+     1920px, then keeps growing with a wider margin. */
+  --page: max(1920px, 84cqw);
   container-type: inline-size;
   position: relative;
   overflow-x: clip;
@@ -77,7 +80,7 @@ a:hover {
 
 .wrap {
   position: relative;
-  max-width: 1520px;
+  max-width: var(--page);
   margin: 0 auto;
   padding-inline: var(--gutter);
 }

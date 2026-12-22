@@ -56,7 +56,29 @@ const { Content } = await render(about);
     }
 
     .glass {
-      max-width: max(320px, calc(84 * var(--u)));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: min(calc(36.5 * var(--u)), 557px);
+      padding-block: clamp(18px, calc(2.6 * var(--u)), 50px);
+    }
+
+    /* Full width would make very long lines, so the opening line sits on the left
+       and the rest reads down the right. */
+    .lines {
+      grid-template-columns: 1fr 1.6fr;
+      row-gap: clamp(9px, calc(1 * var(--u)), 18px);
+      line-height: 1.42;
+      column-gap: 4cqw;
+    }
+
+    .lines :global(p:first-child) {
+      grid-row: 1 / span 3;
+      font-size: clamp(18.4px, calc(2.45 * var(--u)), 44px);
+    }
+
+    .lines :global(p:nth-child(n + 2)) {
+      grid-column: 2;
     }
   }
 

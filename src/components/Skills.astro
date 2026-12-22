@@ -45,7 +45,7 @@ const {
     align-items: baseline;
     justify-content: space-between;
     gap: 4px 40px;
-    padding: clamp(13px, 1.25cqw, 19px) max(var(--gutter), calc(50cqw - 716px));
+    padding: clamp(13px, 1.25cqw, 19px) max(var(--gutter), calc(50cqw - var(--page) / 2 + var(--gutter)));
     color: var(--dark-ink);
   }
 
