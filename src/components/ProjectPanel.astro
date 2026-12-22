@@ -172,9 +172,10 @@ const { Content } = await render(project);
       font-size: clamp(16.8px, calc(2.3 * var(--u)), 35px);
     }
 
-    /* As large as the panel's height allows, so the panel gets wider, not taller. */
+    /* As large as the panel's height allows, so the panel gets wider, not taller.
+       On small windows the words keep at least about 380px. */
     .picture {
-      flex: 0 0 min(calc(53 * var(--u)), 54%);
+      flex: 0 0 min(calc(53 * var(--u)), 54%, calc(96% - 380px));
     }
   }
 
