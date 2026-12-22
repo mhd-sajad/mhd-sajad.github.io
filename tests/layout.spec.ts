@@ -97,6 +97,11 @@ for (const [width, height] of computerSizes) {
         expect(card.bottom, `${card.name} bottom`).toBeLessThanOrEqual(height + 1);
       }
 
+      // Every card is as wide as the header pill, which fills the screen between its side gaps.
+      const pill = await page.locator('.bar .wrap > *').first().evaluate((element) => element.getBoundingClientRect().width);
+      expect(pill, 'header width').toBeGreaterThan(width * 0.9);
+      for (const card of cards) expect(card.width, `${card.name} width`).toBeCloseTo(pill, 0);
+
       const [, firstPanel, ...otherPanels] = cards;
       for (const panel of otherPanels) {
         expect(panel.width, `${panel.name} width`).toBeCloseTo(firstPanel.width, 0);

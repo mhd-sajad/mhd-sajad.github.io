@@ -151,8 +151,30 @@ const { Content } = await render(project);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      max-width: max(320px, calc(90 * var(--u)));
       min-height: calc(48 * var(--u));
+    }
+
+    .columns {
+      flex-wrap: nowrap;
+    }
+
+    .words {
+      flex: 1 1 0;
+      min-width: 0;
+      font-size: clamp(14.4px, calc(1.8 * var(--u)), 27px);
+    }
+
+    .words > :global(p) {
+      max-width: 62ch;
+    }
+
+    .lead {
+      font-size: clamp(16.8px, calc(2.3 * var(--u)), 35px);
+    }
+
+    /* As large as the panel's height allows, so the panel gets wider, not taller. */
+    .picture {
+      flex: 0 0 min(calc(53 * var(--u)), 54%);
     }
   }
 
