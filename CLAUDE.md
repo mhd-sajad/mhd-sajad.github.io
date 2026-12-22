@@ -27,7 +27,13 @@ Personal portfolio of Muhammed Sajad, an AI engineer. Live at https://mhdsajad.m
 
 ## Commands
 
-Fill these in once the project exists: install, dev, build, preview, check, test.
+- `npm ci`: install (Node 22.23.4 or newer; CI uses 24)
+- `npm run dev`: local site at http://localhost:4321
+- `npm run check`: types and content fields
+- `npm run build`: build into `dist/`
+- `npm run preview`: serve the build
+- `npm test`: Playwright and axe tests. They run against `dist/`, so build first. Firefox and Safari's engine run in CI only.
+- `npm run lighthouse`: Lighthouse budget, median of 3 runs. Build first.
 
 ## Git
 
