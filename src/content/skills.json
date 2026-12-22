@@ -1,0 +1,10 @@
+{
+  "title": "What I work with",
+  "bands": [
+    { "title": "LLM apps", "items": "LangGraph, RAG, pgvector, MCP, evals, Langfuse" },
+    { "title": "Backend", "items": "Python, FastAPI, PostgreSQL" },
+    { "title": "Machine learning", "items": "scikit-learn, XGBoost, PyTorch" },
+    { "title": "Shipping", "items": "Docker, GitHub Actions, Azure, Bicep, MLflow" },
+    { "title": "Frontend", "items": "React, TypeScript" }
+  ]
+}

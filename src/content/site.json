@@ -1,0 +1,45 @@
+{
+  "name": "Muhammed Sajad",
+  "shortName": "M Sajad",
+  "jobTitle": "AI Engineer",
+  "seo": {
+    "title": "Muhammed Sajad | AI Engineer, GenAI and MLOps",
+    "description": "AI engineer in Calicut, Kerala. I build AI agents that do real work, and ask before they act. Open to GenAI, LLM engineering and MLOps roles.",
+    "imageAlt": "Muhammed Sajad. I build AI agents that do real work, and ask before they act."
+  },
+  "nav": [
+    { "label": "About", "href": "/#about" },
+    { "label": "Projects", "href": "/#work" },
+    { "label": "Contact", "href": "/#contact" }
+  ],
+  "hero": {
+    "nameLines": ["Muhammed", "Sajad"],
+    "pitch": "I build AI agents that do real work, and ask before they act.",
+    "intro": "I'm an AI engineer in Calicut, Kerala, looking for full-time GenAI / LLM Engineer and MLOps roles.",
+    "projectsButton": "See my projects"
+  },
+  "cv": {
+    "label": "Download CV",
+    "file": "/Muhammed_Sajad_CV.pdf"
+  },
+  "contact": {
+    "heading": "Hiring for a GenAI, LLM or MLOps role?",
+    "email": "muhammedsajadmammu@gmail.com",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/mhd-sajad" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mhd--sajad" },
+      { "label": "LeetCode", "url": "https://leetcode.com/u/Mhd-Sajad" }
+    ]
+  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "There is no page at this address.",
+    "homeLink": "Go to the home page"
+  },
+  "labels": {
+    "skipLink": "Skip to content",
+    "backToTop": "back to top",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  }
+}

@@ -1,0 +1,58 @@
+:root {
+  --ribbon-1: #1d4dff;
+  --ribbon-2: #4d8dff;
+  --ribbon-3: #7fc0ff;
+  --ribbon-4: #b6e4ff;
+  --ribbon-5: #f0faff;
+  --dark-ink: #071231;
+
+  --font-heading: Unbounded, 'Unbounded fallback', sans-serif;
+  --font-body: Onest, 'Onest fallback', sans-serif;
+
+  --header-height: 76px;
+  --radius-glass: 30px;
+  --radius-panel: 34px;
+  --radius-image: 22px;
+  --gutter: clamp(14px, 3.2cqw, 44px);
+}
+
+/* Dark is the default look. */
+:root {
+  color-scheme: dark;
+  --bg: #050a1c;
+  --ink: #f5f8fb;
+  --glass: rgba(9, 18, 48, 0.7);
+  --glass-edge: rgba(255, 255, 255, 0.2);
+  --button: #f5f8fb;
+  --button-ink: var(--dark-ink);
+  --sun-icon: block;
+  --moon-icon: none;
+}
+
+/* Light: the visitor's choice, or their system setting when they have not chosen.
+   Keep the two blocks below the same. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #e6eefb;
+  --ink: var(--dark-ink);
+  --glass: rgba(255, 255, 255, 0.74);
+  --glass-edge: rgba(255, 255, 255, 0.95);
+  --button: var(--dark-ink);
+  --button-ink: #fff;
+  --sun-icon: none;
+  --moon-icon: block;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #e6eefb;
+    --ink: var(--dark-ink);
+    --glass: rgba(255, 255, 255, 0.74);
+    --glass-edge: rgba(255, 255, 255, 0.95);
+    --button: var(--dark-ink);
+    --button-ink: #fff;
+    --sun-icon: none;
+    --moon-icon: block;
+  }
+}
