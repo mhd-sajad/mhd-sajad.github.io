@@ -1,0 +1,115 @@
+---
+import onest400 from '@fontsource/onest/files/onest-latin-400-normal.woff2?url';
+import onest600 from '@fontsource/onest/files/onest-latin-600-normal.woff2?url';
+import unbounded500 from '@fontsource/unbounded/files/unbounded-latin-500-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Ribbon from '../components/Ribbon.astro';
+import { getOnly } from '../lib/content';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** The home page is the only page search engines should list. */
+  indexed?: boolean;
+}
+
+const { title, description, indexed = false } = Astro.props;
+const { data: site } = await getOnly('site');
+const homeUrl = new URL('/', Astro.site).href;
+const imageUrl = new URL('/og.png', Astro.site).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.jobTitle,
+  url: homeUrl,
+  sameAs: site.contact.links.map((link) => link.url),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {
+      indexed ? (
+        <>
+          <link rel="canonical" href={homeUrl} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={site.name} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={homeUrl} />
+          <meta property="og:image" content={imageUrl} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={site.seo.imageAlt} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={imageUrl} />
+          <meta name="twitter:image:alt" content={site.seo.imageAlt} />
+          <link rel="sitemap" href="/sitemap-index.xml" />
+          <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050a1c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e6eefb" media="(prefers-color-scheme: light)" />
+    {
+      [unbounded500, onest600, onest400].map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+      ))
+    }
+    {/* Runs before first paint, so a remembered theme never flashes. */}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {
+        // Storage is blocked: follow the system setting.
+      }
+    </script>
+  </head>
+  <body>
+    <div class="site" id="top">
+      <a class="btn btn-primary skip" href="#content">{site.labels.skipLink}</a>
+      <Ribbon />
+      <Header />
+      <main id="content" tabindex="-1"><slot /></main>
+      <slot name="footer" />
+    </div>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: fixed;
+    top: 7px;
+    left: var(--gutter);
+    z-index: 10;
+  }
+
+  .skip:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  main {
+    position: relative;
+  }
+
+  main:focus-visible {
+    outline: none;
+  }
+</style>

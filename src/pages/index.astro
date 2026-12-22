@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Hero from '../components/Hero.astro';
+import OtherProjects from '../components/OtherProjects.astro';
+import Path from '../components/Path.astro';
+import ProjectPanel from '../components/ProjectPanel.astro';
+import Skills from '../components/Skills.astro';
+import Base from '../layouts/Base.astro';
+import { getOnly } from '../lib/content';
+
+const {
+  data: { seo },
+} = await getOnly('site');
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title={seo.title} description={seo.description} indexed>
+  <Hero />
+  <About />
+  <Path />
+  <Skills />
+  <section id="work" class="wrap">
+    {projects.map((project, index) => <ProjectPanel project={project} index={index} />)}
+    <OtherProjects />
+  </section>
+  <Contact slot="footer" />
+</Base>
+
+<style>
+  #work {
+    padding-bottom: 6vh;
+  }
+</style>

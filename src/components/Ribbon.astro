@@ -1,0 +1,99 @@
+---
+import { strands } from '../lib/ribbon';
+---
+
+<div class="scene" aria-hidden="true">
+  <svg class="climb" viewBox="0 0 1440 3600" preserveAspectRatio="xMidYMin slice">
+    {
+      strands.map(({ lag, d }, index) => (
+        <path
+          class="strand"
+          style={`--lag: ${lag}; stroke: var(--ribbon-${index + 1})`}
+          pathLength="1"
+          d={d}
+        />
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  .scene {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    margin-bottom: -100vh;
+    overflow: clip;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 400vh;
+    fill: none;
+  }
+
+  .strand {
+    stroke-width: 56;
+    stroke-linecap: round;
+    stroke-dasharray: 1 1;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .climb {
+        animation: climb linear both;
+        animation-timeline: scroll();
+      }
+
+      .strand {
+        animation: draw linear both;
+        animation-timeline: scroll();
+        animation-range: 0% 100%;
+      }
+    }
+  }
+
+  @keyframes climb {
+    to {
+      transform: translateY(-300vh);
+    }
+  }
+
+  /* Uneven steps keep the drawn end of the ribbon in view as the page scrolls. */
+  @keyframes draw {
+    0% {
+      stroke-dashoffset: calc(0.768 + var(--lag));
+    }
+    10% {
+      stroke-dashoffset: calc(0.731 + var(--lag));
+    }
+    20% {
+      stroke-dashoffset: calc(0.587 + var(--lag));
+    }
+    30% {
+      stroke-dashoffset: calc(0.524 + var(--lag));
+    }
+    40% {
+      stroke-dashoffset: calc(0.476 + var(--lag));
+    }
+    50% {
+      stroke-dashoffset: calc(0.336 + var(--lag));
+    }
+    60% {
+      stroke-dashoffset: calc(0.293 + var(--lag));
+    }
+    70% {
+      stroke-dashoffset: calc(0.187 + var(--lag));
+    }
+    80% {
+      stroke-dashoffset: calc(0.106 + var(--lag));
+    }
+    90% {
+      stroke-dashoffset: calc(0.035 + var(--lag));
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import { getOnly } from '../lib/content';
+
+const {
+  data: { title, bands },
+} = await getOnly('skills');
+---
+
+<section class="skills" aria-labelledby="skills-title">
+  <div class="wrap"><h2 class="glass" id="skills-title">{title}</h2></div>
+  <div class="rows">
+    {
+      bands.map((band, index) => (
+        <div class="row" style={`background: var(--ribbon-${index + 1})`}>
+          <h3>{band.title}</h3>
+          <p>{band.items}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .skills {
+    padding-block: 12vh 16vh;
+  }
+
+  .wrap {
+    margin-bottom: 28px;
+  }
+
+  h2 {
+    display: inline-block;
+    padding: 14px 24px;
+    font-size: clamp(28px, 3.4cqw, 52px);
+  }
+
+  .rows {
+    overflow: clip;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 40px;
+    padding: clamp(13px, 1.25cqw, 19px) max(var(--gutter), calc(50cqw - 716px));
+    color: var(--dark-ink);
+  }
+
+  .row:first-child {
+    color: #fff;
+  }
+
+  h3 {
+    font-size: clamp(23px, 2.8cqw, 42px);
+  }
+
+  .row p {
+    font-size: clamp(18px, 1.7cqw, 25px);
+    font-weight: 500;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      h2 {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+
+      .row {
+        animation: from-left linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 34%;
+      }
+
+      .row:nth-child(even) {
+        animation-name: from-right;
+      }
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(70px);
+    }
+  }
+
+  @keyframes from-left {
+    from {
+      transform: translateX(-70cqw);
+    }
+  }
+
+  @keyframes from-right {
+    from {
+      transform: translateX(70cqw);
+    }
+  }
+</style>

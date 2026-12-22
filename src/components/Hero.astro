@@ -1,0 +1,95 @@
+---
+import { getOnly } from '../lib/content';
+
+const {
+  data: { hero, cv },
+} = await getOnly('site');
+---
+
+<section class="wrap hero">
+  <h1>
+    <span class="go-left">{hero.nameLines[0]}</span>
+    <span class="go-right">{hero.nameLines[1]}</span>
+  </h1>
+  <div class="glass">
+    <p class="pitch">{hero.pitch}</p>
+    <p>{hero.intro}</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="#work">{hero.projectsButton}</a>
+      <a class="btn" href={cv.file} download>{cv.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: calc(100vh - var(--header-height));
+    padding-top: clamp(20px, 4vh, 56px);
+    padding-bottom: clamp(16px, 4vh, 36px);
+  }
+
+  h1 {
+    font-size: clamp(42px, min(9.4cqw, 14vh), 138px);
+    line-height: 0.98;
+    letter-spacing: -0.07em;
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .glass {
+    display: flex;
+    flex-direction: column;
+    align-self: flex-end;
+    gap: clamp(12px, 2vh, 20px);
+    max-width: min(100%, max(560px, 54cqw));
+    padding: clamp(22px, min(3cqw, 4vh), 46px);
+  }
+
+  .pitch {
+    font-size: clamp(24px, 2.55cqw, 38px);
+    line-height: 1.18;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .go-left,
+      .go-right {
+        animation: go-left linear both;
+        animation-timeline: scroll();
+        animation-range: 0 85vh;
+      }
+
+      .go-right {
+        animation-name: go-right;
+      }
+    }
+  }
+
+  @keyframes go-left {
+    to {
+      transform: translateX(-34cqw);
+      opacity: 0;
+    }
+  }
+
+  @keyframes go-right {
+    to {
+      transform: translateX(44cqw);
+      opacity: 0;
+    }
+  }
+</style>

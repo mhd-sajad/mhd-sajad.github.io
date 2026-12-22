@@ -1,0 +1,105 @@
+---
+import { getOnly } from '../lib/content';
+
+const {
+  data: { title, stops },
+} = await getOnly('path');
+---
+
+<section class="path" aria-labelledby="path-title">
+  {/* Without scroll animation the cards scroll sideways, so the strip takes focus for the arrow keys. */}
+  <div class="stage" role="group" aria-labelledby="path-title" tabindex="0">
+    <div class="track">
+      <div class="stop title"><h2 class="glass" id="path-title">{title}</h2></div>
+      {
+        stops.map((stop) => (
+          <article class="glass stop">
+            <p class="date">{stop.date}</p>
+            <div>
+              <h3>{stop.title}</h3>
+              <p>{stop.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage {
+    overflow-x: auto;
+  }
+
+  .stage:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    padding-inline: var(--gutter);
+  }
+
+  .stop {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 44px;
+    width: min(520px, 84cqw);
+    min-height: min(400px, 56vh);
+    padding: clamp(24px, 3cqw, 42px);
+  }
+
+  .title {
+    justify-content: center;
+    width: auto;
+    padding-left: 0;
+  }
+
+  h2 {
+    padding: 18px 28px;
+  }
+
+  h3 {
+    margin-bottom: 14px;
+    font-size: clamp(28px, 3cqw, 44px);
+  }
+
+  .date {
+    font-weight: 600;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .path {
+        height: 360vh;
+        view-timeline: --path;
+      }
+
+      .stage {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100vh;
+        padding-top: var(--header-height);
+        overflow: clip;
+      }
+
+      .track {
+        animation: pan linear both;
+        animation-timeline: --path;
+        animation-range: contain 8% contain 92%;
+      }
+    }
+  }
+
+  @keyframes pan {
+    to {
+      transform: translateX(calc(-100% + 100cqw));
+    }
+  }
+</style>
