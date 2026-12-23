@@ -40,6 +40,7 @@
     "skipLink": "Skip to content",
     "backToTop": "back to top",
     "switchToLight": "Switch to light mode",
-    "switchToDark": "Switch to dark mode"
+    "switchToDark": "Switch to dark mode",
+    "newTab": "(opens in a new tab)"
   }
 }

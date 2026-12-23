@@ -71,6 +71,16 @@ const {
     font-weight: 600;
   }
 
+  @media (min-width: 900px) {
+    h2 {
+      font-size: clamp(30px, 3.6cqw, 56px);
+    }
+
+    h3 {
+      font-size: clamp(24px, 2.4cqw, 36px);
+    }
+  }
+
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .path {

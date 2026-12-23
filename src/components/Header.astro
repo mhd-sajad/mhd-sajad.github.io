@@ -10,7 +10,7 @@ const { labels } = site;
     <div class="pill">
       <a class="brand" href="/#top">
         <span class="full">{site.name}</span><span class="short">{site.shortName}</span>
-        <span class="hint">, {labels.backToTop}</span>
+        <span class="visually-hidden">, {labels.backToTop}</span>
       </a>
       <nav>
         {site.nav.map(({ label, href }) => <a href={href}>{label}</a>)}
@@ -104,12 +104,6 @@ const { labels } = site;
     white-space: nowrap;
   }
 
-  /* Read out by screen readers, not shown. */
-  .hint {
-    position: absolute;
-    clip-path: inset(50%);
-  }
-
   .short {
     display: none;
   }
@@ -154,6 +148,12 @@ const { labels } = site;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  @media (min-width: 900px) {
+    .bar {
+      font-size: clamp(15px, 1.2cqw, 17px);
+    }
   }
 
   .sun {

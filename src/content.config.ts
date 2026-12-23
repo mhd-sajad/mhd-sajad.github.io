@@ -28,6 +28,7 @@ const site = defineCollection({
       backToTop: text,
       switchToLight: text,
       switchToDark: text,
+      newTab: text,
     }),
   }),
 });

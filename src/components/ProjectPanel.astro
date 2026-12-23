@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { type CollectionEntry, render } from 'astro:content';
+import { getOnly } from '../lib/content';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -11,9 +12,10 @@ interface Props {
 const { project, index } = Astro.props;
 const { title, tone, lead, builtWith, links, note, image, imageAlt } = project.data;
 const { Content } = await render(project);
+const { data: site } = await getOnly('site');
 ---
 
-<article class:list={['panel', tone, { glass: tone === 'dark' }]} style={`--i: ${index}`}>
+<article class:list={['panel', tone]} style={`--i: ${index}`}>
   <h2>{title}</h2>
   <div class="columns">
     <div class="words">
@@ -23,8 +25,9 @@ const { Content } = await render(project);
       <div class="buttons">
         {
           links.map(({ label, url, primary }) => (
-            <a class:list={['btn', { primary }]} href={url}>
+            <a class:list={['btn', { primary }]} href={url} target="_blank" rel="noopener">
               {label}
+              <span class="visually-hidden">{site.labels.newTab}</span>
             </a>
           ))
         }
@@ -54,9 +57,12 @@ const { Content } = await render(project);
     color: var(--text);
   }
 
+  /* Solid, not .glass: blurring everything behind a panel this large on every
+     frame made the stack stutter on laptops, and almost none of it showed. */
   .dark {
-    --fill: color-mix(in srgb, var(--bg) 93%, transparent);
+    --fill: var(--bg);
     --text: var(--ink);
+    border: 1px solid var(--glass-edge);
   }
 
   .sky {
@@ -154,6 +160,11 @@ const { Content } = await render(project);
       min-height: calc(48 * var(--u));
     }
 
+    h2,
+    .accent h2 {
+      font-size: clamp(27.2px, calc(4.7 * var(--u)), 68px);
+    }
+
     .columns {
       flex-wrap: nowrap;
     }
@@ -161,7 +172,7 @@ const { Content } = await render(project);
     .words {
       flex: 1 1 0;
       min-width: 0;
-      font-size: clamp(14.4px, calc(1.8 * var(--u)), 27px);
+      font-size: clamp(14.4px, calc(1.65 * var(--u)), 22px);
     }
 
     .words > :global(p) {
@@ -169,7 +180,7 @@ const { Content } = await render(project);
     }
 
     .lead {
-      font-size: clamp(16.8px, calc(2.3 * var(--u)), 35px);
+      font-size: clamp(16.8px, calc(2 * var(--u)), 28px);
     }
 
     /* As large as the panel's height allows, so the panel gets wider, not taller.

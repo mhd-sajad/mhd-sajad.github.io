@@ -116,3 +116,17 @@ test('an unknown address shows the 404 page', async ({ page }) => {
   await page.getByRole('link', { name: 'Go to the home page' }).click();
   await expect(page).toHaveTitle('Muhammed Sajad | AI Engineer, GenAI and MLOps');
 });
+
+test('project links open in a new tab and keep the portfolio open', async ({ page, context }) => {
+  // Stand in for the other sites, so the test needs no network.
+  await context.route(/^https:\/\//, (route) => route.fulfill({ body: 'A project' }));
+  await page.goto('/');
+  const links = page.locator('#work a');
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAccessibleName(/\(opens in a new tab\)$/);
+  }
+  const [opened] = await Promise.all([context.waitForEvent('page'), links.first().click()]);
+  await expect(opened).toHaveURL('https://hotelflow.mhdsajad.me/');
+  await expect(page).toHaveURL('/');
+});
