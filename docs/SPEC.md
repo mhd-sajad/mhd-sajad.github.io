@@ -58,7 +58,7 @@ All words live in `src/content/` as Markdown or JSON, with an Astro content coll
 | Ribbon 1 to 5 | `#1d4dff` `#4d8dff` `#7fc0ff` `#b6e4ff` `#f0faff` | same |
 | Dark ink on light bands | `#071231` | same |
 
-Type sizes, radii and spacing come from the reference CSS. Keep its `--u` unit, which scales About and Projects by the smaller of width and height.
+Radii and spacing come from the reference CSS, and so do type sizes on phones. On computers (900px and wider) text is about a fifth smaller than the reference, after a review on 23 Dec 2026: the component CSS is right there. Keep its `--u` unit, which scales About and Projects by the smaller of width and height.
 
 Theme: follow the visitor's system setting on the first visit, then remember their choice in `localStorage`. Set the theme before first paint so there is no flash.
 
@@ -76,7 +76,7 @@ Theme: follow the visitor's system setting on the first visit, then remember the
 - No sideways page scroll from 320px to 1920px wide.
 - Images through Astro's image tools, with width, height and alt text. Lazy-load everything below the first screen.
 - Works in current Chrome, Edge, Safari and Firefox.
-- Links to other sites open normally. No dead links.
+- Project links open in a new tab, and say so to screen readers. Other links to other sites open normally. No dead links.
 
 ## 8. SEO and sharing
 

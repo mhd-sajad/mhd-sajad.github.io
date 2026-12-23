@@ -151,6 +151,14 @@ test('scroll animations survive the production build', async ({ page }) => {
   await expect(name).not.toHaveCSS('opacity', '1');
 });
 
+test('project panels are solid, because blurring behind the stack made laptops lag', async ({ page }) => {
+  await page.goto('/');
+  for (const panel of await page.locator('.panel').all()) {
+    await expect(panel).toHaveCSS('backdrop-filter', 'none');
+    await expect(panel).toHaveCSS('background-color', /^rgb\(/);
+  }
+});
+
 test('header links and buttons are at least 44px high', async ({ page }) => {
   for (const width of [320, 1366]) {
     await page.setViewportSize({ width, height: 700 });
